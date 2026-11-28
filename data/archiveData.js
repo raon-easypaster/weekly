@@ -1,5 +1,12 @@
 window.ARCHIVE_DATA = [
   {
+    "title": "지혜(고린도전서 3)",
+    "scripture": "고린도전서 1:18",
+    "date": "2026-11-29",
+    "url": "2026/261129daily.html",
+    "fileName": "261129daily.html"
+  },
+  {
     "title": "무엇을 감사할까?",
     "scripture": "하박국 3:16",
     "date": "2026-11-15",
