@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>지혜(고린도전서 3)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Pretendard:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Pretendard', sans-serif; background: #f8fafc; padding: 20px; word-break: keep-all; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .worship-card { background: white; border-radius: 1.5rem; padding: 3rem; margin: 0 auto 2rem auto; max-width: 800px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border: 1px solid #f1f5f9; display: none; }
+        .worship-card.active { display: block; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+        .guide-header { text-align: center; border-bottom: 2px double #e2e8f0; padding-bottom: 2rem; margin-bottom: 2rem; }
+        .church-tag { color: #065f46; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+        .church-title { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+        .guide-info { color: #64748b; font-size: 0.875rem; font-weight: 500; }
+        .section { margin-bottom: 2.5rem; }
+        .section-title { font-size: 1.25rem; font-weight: 700; color: #0f172a; border-left: 4px solid #047857; padding-left: 1.25rem; margin-bottom: 1.5rem; }
+        .section-body { font-size: 1.125rem; color: #1e293b; line-height: 1.625; white-space: pre-wrap; }
+        .summary { background: #f8fafc; padding: 1.5rem; border-radius: 0.75rem; font-weight: 700; font-style: italic; color: #334155; margin-bottom: 1.5rem; }
+        .italic { font-style: italic; color: #475569; }
+        .footer { text-align: center; padding-top: 1.5rem; border-top: 1px solid #f1f5f9; color: #94a3b8; font-size: 0.75rem; margin-top: 2rem; }
+        
+        .tabs-container { display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 12px; justify-content: center; scrollbar-width: none; }
+        .tabs-container::-webkit-scrollbar { display: none; }
+        .tab-btn { position: relative; flex: 0 0 60px; height: 60px; border-radius: 14px; border: 1px solid #e2e8f0; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+        .tab-btn.active { background: #047857; border-color: #047857; color: white; box-shadow: 0 4px 6px rgba(4, 120, 87, 0.2); transform: translateY(-2px); }
+        .tab-btn.locked { background: #f1f5f9; color: #cbd5e1; cursor: not-allowed; }
+        .tab-label { font-size: 8px; font-weight: 700; opacity: 0.8; }
+        .tab-name { font-size: 1.1rem; font-weight: 800; }
+        .lock-icon { position: absolute; top: -5px; right: -5px; font-size: 10px; background: #94a3b8; color: white; width: 16px; height: 16px; border-radius: 50%; display: none; align-items: center; justify-content: center; }
+        .tab-btn.locked .lock-icon { display: flex; }
+        @media print { .tabs-container { display: none !important; } .worship-card { display: block !important; page-break-after: always; box-shadow: none; border: 1px solid #eee; margin: 0; max-width: none; } }
+    </style>
+</head>
+<body data-scripture="고린도전서 1장 18-25절">
+    <div class="tabs-container">
+      <button id="tab-btn-1" class="tab-btn" onclick="showDay(1, this)">
+        <span class="tab-label">11/29</span>
+        <span class="tab-name">주일</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      
+      <button id="tab-btn-2" class="tab-btn" onclick="showDay(2, this)">
+        <span class="tab-label">11/30</span>
+        <span class="tab-name">월</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      
+      <button id="tab-btn-3" class="tab-btn" onclick="showDay(3, this)">
+        <span class="tab-label">12/1</span>
+        <span class="tab-name">화</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      
+      <button id="tab-btn-4" class="tab-btn" onclick="showDay(4, this)">
+        <span class="tab-label">12/2</span>
+        <span class="tab-name">수</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      
+      <button id="tab-btn-5" class="tab-btn" onclick="showDay(5, this)">
+        <span class="tab-label">12/3</span>
+        <span class="tab-name">목</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      
+      <button id="tab-btn-6" class="tab-btn" onclick="showDay(6, this)">
+        <span class="tab-label">12/4</span>
+        <span class="tab-name">금</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      
+      <button id="tab-btn-7" class="tab-btn" onclick="showDay(7, this)">
+        <span class="tab-label">12/5</span>
+        <span class="tab-name">토</span>
+        <span class="lock-icon">🔒</span>
+      </button>
+      </div>
+    <div class="contents">
+      <article id="day-content-1" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 11월 29일 주일요일 | 고린도전서 1:18</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 11월 29일 주일요일  
+                오늘의 본문: 고린도전서 1:18
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">바울은 십자가의 도가 멸망하는 자들에게는 미련한 것이요 구원을 받는 우리에게는 하나님의 능력이라고 말합니다. 모두 같은 십자가를 바라보는데 어떤 사람에게는 미련한 이야기이고 어떤 사람에게는 자신을 살리는 하나님의 능력입니다. 왜 이렇게 다를까를 생각하며 천천히 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">웨슬리안 성결 신학은 십자가를 구원의 시작이자 거룩한 삶의 힘으로 고백합니다. 우리의 구원은 내가 얼마나 훌륭한 사람인지 증명하는 데 달려 있지 않고, 예수 그리스도께서 죄인을 위해 이루신 구원을 믿고 의지하는 데 있습니다. 그 은혜가 오늘 우리를 다시 하나님께 나아가게 합니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "우리에게 십자가는 무엇입니까? 내 삶에서 십자가와 예배와 기도가 뒤로 밀려 있지는 않습니까?"</div>
+                실천 방안: 오늘 하루 중 잠깐 멈춰 서서 나를 위해 자신을 내어 주신 주님께 감사의 기도를 드립니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">십자가의 주님, 바쁜 하루 속에서도 나를 위해 자신을 내어 주신 은혜를 잊지 않게 하소서. 십자가가 내게 하나님의 능력임을 고백하며 살게 하소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    
+      <article id="day-content-2" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 11월 30일 월요일 | 고린도전서 1:19-20</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 11월 30일 월요일  
+                오늘의 본문: 고린도전서 1:19-20
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">바울은 기록된 말씀을 따라 하나님께서 지혜 있는 자들의 지혜를 멸하고 총명한 자들의 총명을 폐하신다고 말합니다. 그리고 지혜 있는 자가 어디 있느냐, 선비가 어디 있느냐, 이 세대에 변론가가 어디 있느냐고 묻습니다. 이 질문 앞에서 내가 무엇을 의지하며 살아가는지 생각하며 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">성결의 삶은 내가 아는 것과 내 힘을 의지하던 자리에서 돌이켜 하나님을 의지하는 데서 자랍니다. 많이 안다고 모든 문제가 해결되지는 않습니다. 화를 내면 안 된다는 것을 알면서도 화를 내고, 용서해야 한다는 것을 알면서도 마음이 따라 주지 않을 때 우리는 알고 있는 것보다 은혜가 필요한 사람임을 깨닫습니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "알면서도 되풀이하는 내 모습은 무엇입니까? 그 문제를 나는 무엇으로 해결하려 하고 있습니까?"</div>
+                실천 방안: 알면서도 되풀이하는 잘못 한 가지를 하나님께 솔직하게 고백하고, 내 힘이 아닌 주님의 은혜를 구하는 기도를 드립니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">지혜의 근원이신 하나님, 내가 아는 것과 내 힘을 의지하던 마음을 내려놓습니다. 알면서도 넘어지는 나를 불쌍히 여기시고 주님의 은혜로 다시 일으켜 주소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    
+      <article id="day-content-3" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 12월 1일 화요일 | 고린도전서 1:21</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 12월 1일 화요일  
+                오늘의 본문: 고린도전서 1:21
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">하나님의 지혜에 있어서는 이 세상이 자기 지혜로 하나님을 알지 못하므로 하나님께서 전도의 미련한 것으로 믿는 자들을 구원하시기를 기뻐하셨다고 합니다. 여기서 전도의 미련한 것은 전도를 미련하게 하라는 말이 아니라, 사람들이 미련하다고 여기는 십자가의 복음, 곧 우리가 전하는 내용을 가리킵니다. 구원을 기뻐하시는 하나님의 마음을 생각하며 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">예수님께서 우리의 죄를 담당하시고 우리가 받아야 할 죄의 심판을 짊어지셨으며, 하나님께서 죽으신 예수님을 다시 살리셨습니다. 십자가에 못 박히시고 다시 살아나신 그리스도께 죄를 고백하고 그분의 은혜를 의지하여 하나님께 나아가는 것이 중생과 성결의 은혜가 시작되는 길입니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "나는 무엇으로 구원을 확신하고 있습니까? 오래 다닌 신앙생활이나 맡은 일이나 성실함이 아니라 십자가를 바라보고 있습니까?"</div>
+                실천 방안: 내 구원의 근거를 한 문장으로 적어 보고, 그 문장이 십자가를 가리키고 있는지 살펴봅니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">구원의 하나님, 나를 구원하시기를 기뻐하시는 그 은혜에 감사합니다. 내가 이룬 것이 아니라 그리스도께서 이루신 구원을 의지하며 살게 하소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    
+      <article id="day-content-4" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 12월 2일 수요일 | 고린도전서 1:22-23</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 12월 2일 수요일  
+                오늘의 본문: 고린도전서 1:22-23
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">유대인은 표적을 구하고 헬라인은 지혜를 찾았지만 바울은 십자가에 못 박힌 그리스도를 전합니다. 유대인에게는 거리끼는 것이요 이방인에게는 미련한 것이었습니다. 그래도 바울은 사람들이 받아들이기 어려워한다고 십자가를 감추지 않았습니다. 그 마음을 헤아리며 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">십자가는 능력이 무엇인지부터 다시 묻게 합니다. 사람들은 다른 사람을 누르고 내 뜻을 이루어야 힘이 있다고 생각하지만 예수님은 자신을 내어 주셨습니다. 사람들의 눈에는 무력하게 보였으나 그 자리에서 우리의 죄를 짊어지셨습니다. 성결한 삶은 이 낮아지신 사랑을 닮아 가는 삶입니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "내가 생각하는 능력과 지혜는 무엇입니까? 십자가는 그 생각을 어떻게 바꾸고 있습니까?"</div>
+                실천 방안: 내가 이기고 싶고 인정받고 싶은 자리에서, 오늘은 한 번 자신을 내어 주는 선택을 해 봅니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">십자가에 달리신 주님, 사람의 눈에 약해 보였던 그 십자가가 나를 살리는 능력임을 믿습니다. 내가 높아지려는 마음을 내려놓고 주님을 닮아 살게 하소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    
+      <article id="day-content-5" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 12월 3일 목요일 | 고린도전서 1:24</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 12월 3일 목요일  
+                오늘의 본문: 고린도전서 1:24
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">바울은 오직 부르심을 받은 자들에게는 유대인이나 헬라인이나 그리스도는 하나님의 능력이요 하나님의 지혜라고 말합니다. 우리가 다른 사람보다 똑똑해서 믿게 된 것이 아니라 하나님께서 우리를 부르셨습니다. 부르심의 은혜를 기억하며 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">하나님께서 복음을 듣게 하시고, 마음을 두드리셔서 죄를 깨닫게 하시고, 그리스도를 의지하도록 이끄셨습니다. 그러니 우리가 자랑할 것은 십자가의 도뿐이고, 우리 입술에 남는 것은 이 십자가의 도를 허락하신 주님께 드리는 감사뿐입니다. 아직 믿지 않는 사람을 쉽게 어리석다고 말해서는 안 됩니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "나는 은혜로 부르심을 받았다는 사실을 얼마나 기억하며 살고 있습니까? 아직 믿지 않는 사람이나 질문이 많은 사람을 어떤 마음으로 대하고 있습니까?"</div>
+                실천 방안: 아직 믿지 않는 가족이나 이웃 한 사람을 떠올리고, 그를 위해 기도하며 그의 이야기를 들어 줄 기회를 찾아봅니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">나를 부르신 하나님, 내가 잘나서가 아니라 주님의 은혜로 부르심을 받았음을 고백합니다. 우리가 받은 사랑을 나누고 아직 믿지 않는 이웃을 위해 기도하게 하소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    
+      <article id="day-content-6" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 12월 4일 금요일 | 고린도전서 1:25</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 12월 4일 금요일  
+                오늘의 본문: 고린도전서 1:25
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">하나님의 어리석음이 사람보다 지혜롭고 하나님의 약하심이 사람보다 강하다는 말씀입니다. 사람들은 십자가를 미련하다고 여기고 십자가에 달리신 예수님을 약하다고 여겼지만 하나님은 그 십자가로 우리를 구원하셨습니다. 그 사실을 마음에 새기며 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">그 약해 보이던 주님께서 우리의 죄를 짊어지시고, 죽음을 이기시고, 우리에게 새 생명을 주셨습니다. 우리가 의지할 분은 오직 그리스도뿐입니다. 믿음이 흔들릴 때 십자가를 바라보고, 죄 때문에 낙심할 때 주님께 고백하며 나아가는 것이 성결의 은혜 안에서 걷는 길입니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "내 형편만 보고 하나님의 사랑을 판단하고 있지는 않습니까? 믿음이 흔들릴 때 나는 어디를 바라봅니까?"</div>
+                실천 방안: 형편이 어렵게 느껴지는 일 한 가지를 적고, 그 옆에 십자가에서 보여 주신 사랑을 한 문장으로 적어 둡니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">강하신 하나님, 약하게 보였던 십자가에서 나를 구원하신 사랑을 믿습니다. 믿음이 흔들릴 때 십자가를 바라보게 하시고 내 형편이 아니라 주님의 사랑을 의지하게 하소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    
+      <article id="day-content-7" class="worship-card day-content">
+        <div class="guide-header">
+          <div class="church-tag">기독교 대한성결교회</div>
+          <h2 class="church-title serif">라온동행교회 가정예배에서 말씀을 따라 사는 즐거운 묵상</h2>
+          <div class="guide-info">2026년 12월 5일 토요일 | 고린도전서 1:18-25</div>
+        </div>
+
+        <div class="guide-content">
+          <div class="section">
+            <h3 class="section-title serif">가정예배 가이드</h3>
+            <div class="section-body">
+              <div class="summary">
+                날짜: 2026년 12월 5일 토요일  
+                오늘의 본문: 고린도전서 1:18-25
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">1️⃣ 오늘의 말씀 읽기</h3>
+            <div class="section-body">바울은 십자가를 감추지 않고 전했고, 하나님은 그 십자가로 우리를 구원하셨습니다. 오늘은 이 말씀 속에서 구원을 얻은 사람이 함께 있게 된 이유를 생각해 봅니다. 하나님께서 우리를 함께 부르셨다는 사실을 마음에 두고 읽어 봅시다.</div>
+          </div>
+
+          
+
+          <div class="section">
+            <h3 class="section-title serif">3️⃣ 성결교회 신학적 주해</h3>
+            <div class="section-body">나도 용서받아야 하는 죄인이고 내 곁의 사람도 용서의 은혜가 필요한 사람입니다. 하나님께서 그런 우리를 함께 부르셨기에 사랑은 말 한마디를 조금 더 조심하고, 내 생각을 말하기 전에 상대방의 이야기를 들으며, 내가 잘못했다면 먼저 미안하다고 말하는 모습으로 생활에 나타나야 합니다.</div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">4️⃣ 묵상과 실천</h3>
+            <div class="section-body">
+                <div class="summary">묵상 질문: "주님은 내가 사랑하기 쉬운 사람이어서 나를 사랑하셨습니까? 그 은혜를 생각하면 내 곁의 사람을 대하는 태도가 어떻게 달라져야 합니까?"</div>
+                실천 방안: 오늘 만나는 사람에게 말을 한 번 더 조심하고, 먼저 이야기를 들어 주며, 필요하다면 먼저 미안하다고 말해 봅니다.
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title serif">7️⃣ 축복의 기도</h3>
+            <div class="section-body italic">사랑의 하나님, 나를 사랑하신 그 은혜를 생각하며 내 곁의 사람을 대하게 하소서. 말 한마디를 조심하고, 먼저 듣고, 먼저 미안하다고 말하는 사랑을 우리 생활에 나타나게 하소서. 예수님의 이름으로 기도합니다. 아멘.</div>
+          </div>
+        </div>
+
+        <div class="footer">
+          "사중복음의 은혜가 우리 가정의 빛이 됩니다." - 라온동행교회
+        </div>
+      </article>
+    </div>
+    <script>
+        const startDate = new Date('2026-11-29');
+        startDate.setHours(0,0,0,0);
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        const diffDays = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+        const todayDayNum = Math.max(0, Math.min(7, diffDays + 1));
+
+        function init() {
+            for (let i = 1; i <= 7; i++) {
+                const btn = document.getElementById('tab-btn-' + i);
+                if (i > todayDayNum) btn.classList.add('locked');
+            }
+            const activeNum = todayDayNum === 0 ? 1 : todayDayNum;
+            showDay(activeNum, document.getElementById('tab-btn-' + activeNum), true);
+        }
+
+        function showDay(dayNum, btn, isInit = false) {
+            if (!isInit && dayNum > todayDayNum) {
+                alert('해당 요일의 예배서는 아직 공개되지 않았습니다. 내일을 기다려주세요! 😊');
+                return;
+            }
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            document.querySelectorAll('.day-content').forEach(c => c.classList.remove('active'));
+            const content = document.getElementById('day-content-' + dayNum);
+            if (content) content.classList.add('active');
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
