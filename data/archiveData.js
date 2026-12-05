@@ -1,5 +1,12 @@
 window.ARCHIVE_DATA = [
   {
+    "title": "하나님의 능력으로(고린도전서 4)",
+    "scripture": "고린도전서 2:1",
+    "date": "2026-12-06",
+    "url": "2026/261206daily.html",
+    "fileName": "261206daily.html"
+  },
+  {
     "title": "지혜(고린도전서 3)",
     "scripture": "고린도전서 1:18",
     "date": "2026-11-29",
