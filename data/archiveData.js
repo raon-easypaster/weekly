@@ -1,5 +1,12 @@
 window.ARCHIVE_DATA = [
   {
+    "title": "그리스도의 마음을 가진 사람들(고린도전서 5)",
+    "scripture": "고린도전서 2:10",
+    "date": "2026-12-13",
+    "url": "2026/261213daily.html",
+    "fileName": "261213daily.html"
+  },
+  {
     "title": "하나님의 능력으로(고린도전서 4)",
     "scripture": "고린도전서 2:1",
     "date": "2026-12-06",
