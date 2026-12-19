@@ -1,5 +1,12 @@
 window.ARCHIVE_DATA = [
   {
+    "title": "성탄절을 기다리며",
+    "scripture": "누가복음 1:26-27",
+    "date": "2026-12-20",
+    "url": "2026/261220daily.html",
+    "fileName": "261220daily.html"
+  },
+  {
     "title": "그리스도의 마음을 가진 사람들(고린도전서 5)",
     "scripture": "고린도전서 2:10",
     "date": "2026-12-13",
